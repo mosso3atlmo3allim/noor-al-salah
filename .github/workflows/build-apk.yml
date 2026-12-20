@@ -1,3 +1,4 @@
+
 name: Build Noor Al Salah APK
 
 on:
@@ -20,11 +21,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Accept licenses
-        run: yes | sdkmanager --licenses || true
-
-      - name: Install SDK
-        run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Configure Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          echo "SDKMANAGER=$SDKMANAGER" >> $GITHUB_ENV
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -32,7 +35,8 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -o Noor_AlSalah_Android_Fixed.zip -d project
+        run: |
+          unzip -o Noor_AlSalah_Android_Fixed.zip -d project
 
       - name: Find project
         run: |
