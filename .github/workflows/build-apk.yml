@@ -28,7 +28,7 @@ jobs:
 
       - name: Extract project
         run: |
-     unzip -o Noor_AlSalah_Android_Starter-1.zip -d project     
+     unzip -o Noor_AlSalah_Android_Starter.zip -d project     
 - 
         run: |
           cd project
