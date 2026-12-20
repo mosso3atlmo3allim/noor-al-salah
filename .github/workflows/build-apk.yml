@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -23,19 +23,22 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
 
-      - name: Extract Noor Al Salah
+      - name: Install Android packages
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
+          yes | sdkmanager --licenses || true
+
+      - name: Extract project
         run: |
           ZIP_FILE="Noor_AlSalah_Android_Starter-1.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
-            echo "ERROR: ZIP file not found!"
-            echo "Available files:"
+            echo "ZIP file not found"
             ls -lah
             exit 1
           fi
@@ -43,20 +46,18 @@ jobs:
           mkdir -p project
           unzip -o "$ZIP_FILE" -d project
 
-      - name: Find Android project
+      - name: Locate Android project
         run: |
           SETTINGS=$(find project -name settings.gradle.kts | head -n 1)
 
           if [ -z "$SETTINGS" ]; then
-            echo "ERROR: Android project not found!"
-            find project -maxdepth 4 -type f
+            echo "Android project not found"
             exit 1
           fi
 
-          PROJECT_DIR=$(dirname "$SETTINGS")
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "PROJECT_DIR=$(dirname "$SETTINGS")" >> "$GITHUB_ENV"
 
-      - name: Build Android APK
+      - name: Build APK
         run: |
           cd "$PROJECT_DIR"
           gradle assembleDebug --no-daemon
