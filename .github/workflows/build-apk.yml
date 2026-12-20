@@ -28,19 +28,8 @@ jobs:
 
       - name: Extract project
         run: |
-          
-- name: Extract project
-  run: |
-    ZIP_FILE=$(find . -maxdepth 3 -type f -iname "*.zip" | head -n 1)
-    if [ -z "$ZIP_FILE" ]; then
-      echo "ZIP file not found"
-      find . -maxdepth 3 -type f
-      exit 1
-    fi
-    echo "Found: $ZIP_FILE"
-    mkdir -p project
-    unzip -o "$ZIP_FILE" -d project
-      - name: Build APK
+     unzip -o Noor_AlSalah_Android_Starter-1.zip -d project     
+- 
         run: |
           cd project
           chmod +x gradlew || true
