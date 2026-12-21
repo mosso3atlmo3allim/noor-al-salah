@@ -35,7 +35,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -o Noor_Warsh_Updated_Project.zip
+          unzip -o Noor_Warsh_Updated_Project.zip -d project
 
       - name: Find project
         run: |
